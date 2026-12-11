@@ -1,0 +1,38 @@
+warning: 348 sessions ran other policies (enforce mode). The unchanged sessions are then mostly ones that never got stuck, so these estimates are optimistic. Replay data recorded in shadow mode for unbiased priors.
+{
+ "sessions_used": 412,
+ "derivable_policies": [
+  "keep",
+  "keep@3",
+  "keep@4"
+ ],
+ "segments": {
+  "Qwen/Qwen2.5-Coder-7B-Instruct": {
+   "keep": {
+    "successes": 291,
+    "failures": 121,
+    "cost": 3310871.2,
+    "mean_cost": 8036.1,
+    "success_rate": 0.7063,
+    "cost_per_success": 11377.6
+   },
+   "keep@3": {
+    "successes": 284,
+    "failures": 128,
+    "cost": 1370534.8,
+    "mean_cost": 3326.54,
+    "success_rate": 0.6893,
+    "cost_per_success": 4825.8
+   },
+   "keep@4": {
+    "successes": 286,
+    "failures": 126,
+    "cost": 1639684.8,
+    "mean_cost": 3979.82,
+    "success_rate": 0.6942,
+    "cost_per_success": 5733.2
+   }
+  }
+ },
+ "warning": "348 sessions ran other policies (enforce mode). The unchanged sessions are then mostly ones that never got stuck, so these estimates are optimistic. Replay data recorded in shadow mode for unbiased priors."
+}

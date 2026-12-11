@@ -29,6 +29,10 @@ BENCHES=${BENCHES:-"humanevalplus mbppplus"}
 ARMS=${ARMS:-"direct,keep,drop,digest,restart,restart@4,stop,learn"}
 SEEDS=${SEEDS:-1}
 CONCURRENCY=${CONCURRENCY:-24}
+PHASES=${PHASES:-"1 2 3 4 5 6"}            # e.g. "1 5": main A/B + replay only
+CLIENT_ARGS=${CLIENT_ARGS:-}               # extra agent_client flags for the main A/B (phases 1 and 4)
+MAX_MODEL_LEN=${MAX_MODEL_LEN:-16384}
+GW_POLICIES=${GW_POLICIES:-"keep,drop,digest,restart,restart@4,stop"}
 VLLM_VERSION=${VLLM_VERSION:-}
 MAX_MINUTES=${MAX_MINUTES:-150}
 GRACE_MINUTES=${GRACE_MINUTES:-15}
@@ -55,6 +59,7 @@ terminate() {
 }
 ( sleep $((MAX_MINUTES * 60)); echo "== watchdog: MAX_MINUTES=$MAX_MINUTES reached"; status capped "watchdog"; terminate watchdog ) &
 fail() { echo "!! $1"; status error "$1"; cp /tmp/vllm.log /tmp/unstall.log "$OUT/" 2>/dev/null; sleep $((GRACE_MINUTES * 60 / 3)); terminate "error"; }
+has_phase() { [[ " $PHASES " == *" $1 "* ]]; }
 wait_http() {  # url, seconds, name
     for _ in $(seq 1 $(($2 / 5))); do curl -sf "$1" > /dev/null && return 0; sleep 5; done
     fail "$3 did not come up within $2 s"
@@ -98,10 +103,15 @@ else
     "$PY" -m pip install -q wget appdirs tempdir multipledispatch || fail "evalplus install failed"
     "$PY" -c "import vllm, torch, transformers; print('vllm', vllm.__version__, 'torch', torch.__version__, 'cuda', torch.version.cuda, 'transformers', transformers.__version__)" || fail "vllm import failed"
 
+    case " $BENCHES " in *" lcb "*)       # fetch LiveCodeBench while vLLM loads (no GPU time spent waiting)
+        ( "$PY" -c "from agentbench.lcb_tasks import _download; [_download(f) for f in '${LCB_FILES:-test6.jsonl}'.split(',')]" \
+            > /tmp/lcb_download.log 2>&1 || echo "!! LiveCodeBench download failed" ) &
+        LCB_PID=$! ;;
+    esac
     status setup "starting vLLM with $MODEL"
     export HF_HUB_ENABLE_HF_TRANSFER=0
     nohup vllm serve "$MODEL" --port 8100 --enable-prefix-caching --enable-prompt-tokens-details \
-        --max-model-len 16384 --gpu-memory-utilization 0.90 > /tmp/vllm.log 2>&1 &
+        --max-model-len "$MAX_MODEL_LEN" --gpu-memory-utilization 0.90 > /tmp/vllm.log 2>&1 &
     PIDS+=($!); ENGINE_PID=$!
     wait_http http://127.0.0.1:8100/health 1200 "vLLM"
 fi
@@ -109,7 +119,7 @@ echo "== engine up after $(( ($(date +%s) - START) / 60 )) min"
 
 status setup "starting unstall"
 UNSTALL_MODE=enforce UNSTALL_ALLOW_FORCE_POLICY=true UNSTALL_LOG_REQUESTS=true UNSTALL_CAPTURE_LOGPROBS=true \
-UNSTALL_POLICIES="keep,drop,digest,restart,restart@4,stop" UNSTALL_MIN_N_GUARD=10 \
+UNSTALL_POLICIES="$GW_POLICIES" UNSTALL_MIN_N_GUARD=10 \
 UNSTALL_STORE_PATH="$OUT/unstall.db" \
     nohup "$PY" -m unstall serve --upstream http://127.0.0.1:8100 --port 9000 > /tmp/unstall.log 2>&1 &
 PIDS+=($!)
@@ -135,10 +145,12 @@ run_e2e() {  # bench, api, arms, out, extra args...
 FIRST=${BENCHES%% *}
 status running "phase 1: $FIRST, arms $ARMS"
 echo "== $(date -u +%H:%M:%S) phase 1: e2e on $FIRST"
-run_e2e "$FIRST" chat "$ARMS" "e2e_$FIRST"
+[ -n "${LCB_PID:-}" ] && wait "$LCB_PID"   # the LiveCodeBench download started while vLLM was loading
+run_e2e "$FIRST" chat "$ARMS" "e2e_$FIRST" $CLIENT_ARGS
 
 # ---- phase 2: the other two APIs through the gateway (skipped if the engine lacks the route)
 for API in messages responses; do
+    has_phase 2 || continue
     [ "$(left_min)" -lt 25 ] && { echo "== skipping $API: deadline"; continue; }
     if [ "$API" = messages ]; then
         BODY="{\"model\":\"$MODEL\",\"max_tokens\":8,\"messages\":[{\"role\":\"user\",\"content\":\"Say OK\"}]}"
@@ -156,7 +168,7 @@ for API in messages responses; do
 done
 
 # ---- phase 3: two gateway replicas sharing state through Redis, no session affinity
-if [ "$(left_min)" -gt 25 ]; then
+if has_phase 3 && [ "$(left_min)" -gt 25 ]; then
     status running "phase 3: two replicas + redis"
     REDIS_OK=0
     if [ "$REHEARSAL" = 1 ]; then
@@ -187,20 +199,21 @@ fi
 
 # ---- phase 4: remaining benchmarks (fills the time budget)
 for B in ${BENCHES#* }; do
+    has_phase 4 || continue
     [ "$B" = "$FIRST" ] && continue
     [ "$(left_min)" -lt 35 ] && { echo "== skipping $B: deadline"; continue; }
     status running "phase 4: $B"
     echo "== $(date -u +%H:%M:%S) e2e on $B"
     DEADLINE_SAVE=$DEADLINE; DEADLINE=$((DEADLINE - 18 * 60))      # keep time for the KV benchmark
-    run_e2e "$B" chat "$ARMS" "e2e_$B"
+    run_e2e "$B" chat "$ARMS" "e2e_$B" $CLIENT_ARGS
     DEADLINE=$DEADLINE_SAVE
 done
 
 # ---- phase 5: offline replay of the logged unchanged sessions -> priors (exercises `unstall replay`)
-UNSTALL_POLICIES="keep,drop,digest,restart,restart@4,stop,keep@3,keep@4" "$PY" -m unstall replay --db "$OUT/unstall.db" > "$OUT/replay.json" 2>&1 || echo "!! replay failed"
+has_phase 5 && UNSTALL_POLICIES="$GW_POLICIES,keep@3,keep@4" "$PY" -m unstall replay --db "$OUT/unstall.db" > "$OUT/replay.json" 2>&1 || echo "!! replay failed"
 
 # ---- phase 6: KV splice benchmark on the same GPU (vLLM stopped first)
-if [ "$REHEARSAL" != 1 ] && [ "$(left_min)" -gt 8 ]; then
+if has_phase 6 && [ "$REHEARSAL" != 1 ] && [ "$(left_min)" -gt 8 ]; then
     status running "phase 6: KV splice benchmark"
     kill "${ENGINE_PID:-0}" 2> /dev/null; pkill -f "vllm serve"; sleep 20
     timeout $(( $(left_min) * 60 - 120 )) "$PY" kvdemo/kv_edit_demo.py --model "$MODEL" --units 8 20 45 \

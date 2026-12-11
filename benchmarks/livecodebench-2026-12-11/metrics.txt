@@ -1,0 +1,163 @@
+# HELP unstall_cached_prompt_tokens_total prompt tokens served from the engine's prefix cache
+# TYPE unstall_cached_prompt_tokens_total counter
+unstall_cached_prompt_tokens_total{policy="digest"} 23744.0
+unstall_cached_prompt_tokens_total{policy="drop"} 61568.0
+unstall_cached_prompt_tokens_total{policy="keep"} 2336384.0
+unstall_cached_prompt_tokens_total{policy="none"} 757504.0
+unstall_cached_prompt_tokens_total{policy="restart"} 656064.0
+unstall_cached_prompt_tokens_total{policy="restart@4"} 148672.0
+# HELP unstall_completion_tokens_total completion tokens
+# TYPE unstall_completion_tokens_total counter
+unstall_completion_tokens_total{policy="digest"} 11223.0
+unstall_completion_tokens_total{policy="drop"} 18000.0
+unstall_completion_tokens_total{policy="keep"} 226367.0
+unstall_completion_tokens_total{policy="none"} 264985.0
+unstall_completion_tokens_total{policy="restart"} 261398.0
+unstall_completion_tokens_total{policy="restart@4"} 56957.0
+# HELP unstall_decisions_total requests by policy and action
+# TYPE unstall_decisions_total counter
+unstall_decisions_total{action="forward",format="chat",policy="digest"} 45.0
+unstall_decisions_total{action="forward",format="chat",policy="drop"} 76.0
+unstall_decisions_total{action="forward",format="chat",policy="keep"} 1007.0
+unstall_decisions_total{action="forward",format="chat",policy="none"} 1594.0
+unstall_decisions_total{action="forward",format="chat",policy="restart"} 1216.0
+unstall_decisions_total{action="forward",format="chat",policy="restart@4"} 279.0
+unstall_decisions_total{action="stop",format="chat",policy="restart@4"} 107.0
+# HELP unstall_prompt_tokens_removed_total prompt tokens removed by policies
+# TYPE unstall_prompt_tokens_removed_total counter
+unstall_prompt_tokens_removed_total{policy="digest"} 39635.0
+unstall_prompt_tokens_removed_total{policy="drop"} 102178.0
+unstall_prompt_tokens_removed_total{policy="restart"} 1625314.0
+unstall_prompt_tokens_removed_total{policy="restart@4"} 262340.0
+# HELP unstall_prompt_tokens_total prompt tokens reported by the engine
+# TYPE unstall_prompt_tokens_total counter
+unstall_prompt_tokens_total{policy="digest"} 49079.0
+unstall_prompt_tokens_total{policy="drop"} 82130.0
+unstall_prompt_tokens_total{policy="keep"} 2494586.0
+unstall_prompt_tokens_total{policy="none"} 1059154.0
+unstall_prompt_tokens_total{policy="restart"} 699837.0
+unstall_prompt_tokens_total{policy="restart@4"} 158464.0
+# HELP unstall_requests_total model requests
+# TYPE unstall_requests_total counter
+unstall_requests_total{format="chat",policy="digest",status="200"} 45.0
+unstall_requests_total{format="chat",policy="drop",status="200"} 76.0
+unstall_requests_total{format="chat",policy="keep",status="200"} 1007.0
+unstall_requests_total{format="chat",policy="none",status="200"} 1594.0
+unstall_requests_total{format="chat",policy="restart",status="200"} 1216.0
+unstall_requests_total{format="chat",policy="restart@4",status="200"} 386.0
+# HELP unstall_restarts_total fresh-context restarts
+# TYPE unstall_restarts_total counter
+unstall_restarts_total{policy="restart"} 1126.0
+unstall_restarts_total{policy="restart@4"} 253.0
+# HELP unstall_sessions_closed_total closed sessions by policy and outcome
+# TYPE unstall_sessions_closed_total counter
+unstall_sessions_closed_total{outcome="failure",policy="digest",source="explicit"} 5.0
+unstall_sessions_closed_total{outcome="failure",policy="drop",source="explicit"} 8.0
+unstall_sessions_closed_total{outcome="failure",policy="keep",source="explicit"} 121.0
+unstall_sessions_closed_total{outcome="failure",policy="restart",source="explicit"} 109.0
+unstall_sessions_closed_total{outcome="failure",policy="restart@4",source="explicit"} 107.0
+unstall_sessions_closed_total{outcome="success",policy="digest",source="explicit"} 1.0
+unstall_sessions_closed_total{outcome="success",policy="drop",source="explicit"} 2.0
+unstall_sessions_closed_total{outcome="success",policy="keep",source="explicit"} 10.0
+unstall_sessions_closed_total{outcome="success",policy="none",source="explicit"} 281.0
+unstall_sessions_closed_total{outcome="success",policy="restart",source="explicit"} 90.0
+unstall_sessions_closed_total{outcome="success",policy="restart@4",source="explicit"} 26.0
+unstall_sessions_closed_total{outcome="unknown",policy="none",source="abstain"} 1.0
+# HELP unstall_sessions_started_total sessions seen
+# TYPE unstall_sessions_started_total counter
+unstall_sessions_started_total 761.0
+# HELP unstall_active_sessions sessions held
+# TYPE unstall_active_sessions gauge
+unstall_active_sessions 1
+# HELP unstall_upstream_latency_seconds engine latency per request
+# TYPE unstall_upstream_latency_seconds histogram
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="digest"} 0
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="digest"} 0
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="digest"} 0
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="digest"} 0
+unstall_upstream_latency_seconds_bucket{le="1",policy="digest"} 1
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="digest"} 1
+unstall_upstream_latency_seconds_bucket{le="5",policy="digest"} 6
+unstall_upstream_latency_seconds_bucket{le="10",policy="digest"} 33
+unstall_upstream_latency_seconds_bucket{le="30",policy="digest"} 45
+unstall_upstream_latency_seconds_bucket{le="60",policy="digest"} 45
+unstall_upstream_latency_seconds_bucket{le="120",policy="digest"} 45
+unstall_upstream_latency_seconds_bucket{le="300",policy="digest"} 45
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="digest"} 45
+unstall_upstream_latency_seconds_sum{policy="digest"} 355.0881256129651
+unstall_upstream_latency_seconds_count{policy="digest"} 45
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="drop"} 0
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="drop"} 0
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="drop"} 0
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="drop"} 0
+unstall_upstream_latency_seconds_bucket{le="1",policy="drop"} 2
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="drop"} 2
+unstall_upstream_latency_seconds_bucket{le="5",policy="drop"} 44
+unstall_upstream_latency_seconds_bucket{le="10",policy="drop"} 52
+unstall_upstream_latency_seconds_bucket{le="30",policy="drop"} 76
+unstall_upstream_latency_seconds_bucket{le="60",policy="drop"} 76
+unstall_upstream_latency_seconds_bucket{le="120",policy="drop"} 76
+unstall_upstream_latency_seconds_bucket{le="300",policy="drop"} 76
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="drop"} 76
+unstall_upstream_latency_seconds_sum{policy="drop"} 568.9775819649803
+unstall_upstream_latency_seconds_count{policy="drop"} 76
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="keep"} 0
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="keep"} 0
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="keep"} 0
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="keep"} 0
+unstall_upstream_latency_seconds_bucket{le="1",policy="keep"} 10
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="keep"} 31
+unstall_upstream_latency_seconds_bucket{le="5",policy="keep"} 410
+unstall_upstream_latency_seconds_bucket{le="10",policy="keep"} 828
+unstall_upstream_latency_seconds_bucket{le="30",policy="keep"} 1007
+unstall_upstream_latency_seconds_bucket{le="60",policy="keep"} 1007
+unstall_upstream_latency_seconds_bucket{le="120",policy="keep"} 1007
+unstall_upstream_latency_seconds_bucket{le="300",policy="keep"} 1007
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="keep"} 1007
+unstall_upstream_latency_seconds_sum{policy="keep"} 7104.721296663018
+unstall_upstream_latency_seconds_count{policy="keep"} 1007
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="none"} 0
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="none"} 0
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="none"} 11
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="none"} 45
+unstall_upstream_latency_seconds_bucket{le="1",policy="none"} 286
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="none"} 383
+unstall_upstream_latency_seconds_bucket{le="5",policy="none"} 817
+unstall_upstream_latency_seconds_bucket{le="10",policy="none"} 1426
+unstall_upstream_latency_seconds_bucket{le="30",policy="none"} 1594
+unstall_upstream_latency_seconds_bucket{le="60",policy="none"} 1594
+unstall_upstream_latency_seconds_bucket{le="120",policy="none"} 1594
+unstall_upstream_latency_seconds_bucket{le="300",policy="none"} 1594
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="none"} 1594
+unstall_upstream_latency_seconds_sum{policy="none"} 8349.026633758971
+unstall_upstream_latency_seconds_count{policy="none"} 1594
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="restart"} 0
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="restart"} 0
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="restart"} 3
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="restart"} 12
+unstall_upstream_latency_seconds_bucket{le="1",policy="restart"} 92
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="restart"} 126
+unstall_upstream_latency_seconds_bucket{le="5",policy="restart"} 434
+unstall_upstream_latency_seconds_bucket{le="10",policy="restart"} 1023
+unstall_upstream_latency_seconds_bucket{le="30",policy="restart"} 1216
+unstall_upstream_latency_seconds_bucket{le="60",policy="restart"} 1216
+unstall_upstream_latency_seconds_bucket{le="120",policy="restart"} 1216
+unstall_upstream_latency_seconds_bucket{le="300",policy="restart"} 1216
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="restart"} 1216
+unstall_upstream_latency_seconds_sum{policy="restart"} 8099.1610179436975
+unstall_upstream_latency_seconds_count{policy="restart"} 1216
+unstall_upstream_latency_seconds_bucket{le="0.05",policy="restart@4"} 107
+unstall_upstream_latency_seconds_bucket{le="0.1",policy="restart@4"} 107
+unstall_upstream_latency_seconds_bucket{le="0.25",policy="restart@4"} 107
+unstall_upstream_latency_seconds_bucket{le="0.5",policy="restart@4"} 111
+unstall_upstream_latency_seconds_bucket{le="1",policy="restart@4"} 134
+unstall_upstream_latency_seconds_bucket{le="2.5",policy="restart@4"} 142
+unstall_upstream_latency_seconds_bucket{le="5",policy="restart@4"} 215
+unstall_upstream_latency_seconds_bucket{le="10",policy="restart@4"} 346
+unstall_upstream_latency_seconds_bucket{le="30",policy="restart@4"} 386
+unstall_upstream_latency_seconds_bucket{le="60",policy="restart@4"} 386
+unstall_upstream_latency_seconds_bucket{le="120",policy="restart@4"} 386
+unstall_upstream_latency_seconds_bucket{le="300",policy="restart@4"} 386
+unstall_upstream_latency_seconds_bucket{le="+Inf",policy="restart@4"} 386
+unstall_upstream_latency_seconds_sum{policy="restart@4"} 1771.8367571622948
+unstall_upstream_latency_seconds_count{policy="restart@4"} 386

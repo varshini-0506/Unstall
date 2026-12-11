@@ -1,0 +1,9 @@
+{
+ "pod": "lq2s02m0ttxnxh",
+ "gpu_cost_per_hr": 0.57,
+ "minutes": 31.2,
+ "outcome": "done",
+ "est_usd": 0.3,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "benches": "lcb"
+}

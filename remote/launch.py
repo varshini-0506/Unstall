@@ -38,7 +38,7 @@ SETUP_MIN = 12          # install + model download + load, before the first task
 _CORE = ["cacc/__init__.py", "cacc/outcome.py", "cacc/condenser.py", "cacc/probe.py", "cacc/bandit.py",
          "unstall/__init__.py", "unstall/outcome.py", "unstall/condenser.py", "unstall/bandit.py",
          "agentbench/__init__.py", "agentbench/tasks.py", "agentbench/sandbox.py", "agentbench/harness.py",
-         "agentbench/evalplus_tasks.py"]
+         "agentbench/evalplus_tasks.py", "agentbench/lcb_tasks.py"]
 SCRIPTS = {
     # in-process testbed (HF transformers engine, policies forked inside one process)
     "testbed": _CORE + ["agentbench/runner.py", "agentbench/analyze_v2.py", "remote/run_pod.sh"],
@@ -52,7 +52,7 @@ SCRIPTS = {
 }
 SCRIPT_FILE = {"testbed": "run_pod.sh", "gateway": "run_gateway_pod.sh"}
 RESULT_FILES = {"testbed": ["humanevalplus.jsonl", "mbppplus.jsonl"],
-                "gateway": ["e2e_humanevalplus.jsonl", "e2e_mbppplus.jsonl", "e2e_api_messages.jsonl",
+                "gateway": ["e2e_lcb.jsonl", "e2e_lcb_summary.json", "learner.json", "e2e_humanevalplus.jsonl", "e2e_mbppplus.jsonl", "e2e_api_messages.jsonl",
                             "e2e_api_responses.jsonl", "e2e_replicas.jsonl", "kv_edit_demo.json", "unstall.db",
                             "vllm.log", "unstall.log"]}
 
@@ -141,6 +141,8 @@ def main():
     ap.add_argument("--script", default="testbed", choices=sorted(SCRIPTS),
                     help="testbed: in-process runner; gateway: vLLM + unstall end-to-end")
     ap.add_argument("--arms", default="direct,keep,drop,digest,restart,restart@4,stop,learn", help="gateway script only")
+    ap.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
+                    help="extra setting for the pod script, e.g. PHASES='1 5' (repeatable)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--prices", action="store_true")
     a = ap.parse_args()
@@ -206,7 +208,8 @@ def run_once(a, rp, gpus, code, budget_usd, run_id, price_field) -> tuple[str, f
         env = {**{f"CODE_B64_{i}": c for i, c in enumerate(chunks)}, "CODE_N": str(len(chunks)),
                "CODE_LEN": str(len(code)), "RUN_TOKEN": token, "MODEL": a.model, "BENCHES": a.benches,
                "POD_SCRIPT": SCRIPT_FILE[a.script], "ARMS": a.arms,
-               "SEEDS": str(a.seeds), "MAX_MINUTES": str(minutes)}
+               "SEEDS": str(a.seeds), "MAX_MINUTES": str(minutes),
+               **dict(kv.split("=", 1) for kv in a.env)}
         try:
             pod = rp.create(g["id"], a.cloud, env, f"cacc-agentbench-{run_id}")
             print(f"== pod {pod['id']} on {g['displayName']} at {pod['costPerHr']} USD/h, cap {minutes} min")

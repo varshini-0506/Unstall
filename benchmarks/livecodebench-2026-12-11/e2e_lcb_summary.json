@@ -1,0 +1,97 @@
+{
+ "arms": {
+  "keep": {
+   "sessions": 190,
+   "success": 0.3789,
+   "visible_success": 0.4158,
+   "errors": 0,
+   "mean_turns": 6.56,
+   "cost_per_success": 37216,
+   "latency_per_success_s": 120.84,
+   "prompt_tokens": 2558386,
+   "cache_hit_rate": 0.9143,
+   "completion_tokens": 278302,
+   "label_agreement": 1.0
+  },
+  "learn": {
+   "sessions": 190,
+   "success": 0.4368,
+   "visible_success": 0.5737,
+   "errors": 0,
+   "mean_turns": 5.28,
+   "cost_per_success": 23538,
+   "latency_per_success_s": 80.54,
+   "prompt_tokens": 876214,
+   "cache_hit_rate": 0.8232,
+   "completion_tokens": 215826,
+   "label_agreement": 1.0
+  },
+  "restart": {
+   "sessions": 190,
+   "success": 0.4842,
+   "visible_success": 0.6579,
+   "errors": 0,
+   "mean_turns": 5.36,
+   "cost_per_success": 21634,
+   "latency_per_success_s": 76.8,
+   "prompt_tokens": 701110,
+   "cache_hit_rate": 0.8549,
+   "completion_tokens": 228578,
+   "label_agreement": 1.0
+  },
+  "restart@4": {
+   "sessions": 190,
+   "success": 0.4053,
+   "visible_success": 0.5105,
+   "errors": 0,
+   "mean_turns": 3.39,
+   "cost_per_success": 13579,
+   "latency_per_success_s": 46.65,
+   "prompt_tokens": 407509,
+   "cache_hit_rate": 0.7953,
+   "completion_tokens": 116222,
+   "label_agreement": 1.0
+  }
+ },
+ "vs_keep": {
+  "learn": {
+   "pairs": 190,
+   "success_delta": 0.0579,
+   "success_delta_ci95": [
+    0.0211,
+    0.1
+   ],
+   "cost_per_success_change": -0.3675,
+   "cost_per_success_change_ci95": [
+    -0.461,
+    -0.2627
+   ]
+  },
+  "restart": {
+   "pairs": 190,
+   "success_delta": 0.1053,
+   "success_delta_ci95": [
+    0.0579,
+    0.1579
+   ],
+   "cost_per_success_change": -0.4187,
+   "cost_per_success_change_ci95": [
+    -0.5083,
+    -0.3235
+   ]
+  },
+  "restart@4": {
+   "pairs": 190,
+   "success_delta": 0.0263,
+   "success_delta_ci95": [
+    -0.0105,
+    0.0632
+   ],
+   "cost_per_success_change": -0.6351,
+   "cost_per_success_change_ci95": [
+    -0.6814,
+    -0.5841
+   ]
+  }
+ }
+}

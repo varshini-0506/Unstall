@@ -6,6 +6,14 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- LiveCodeBench benchmark: a task loader with stdin and LeetCode-style runners
+  (`agentbench/lcb_tasks.py`), selected with `--bench lcb`.
+- Benchmark results on LiveCodeBench in `benchmarks/livecodebench-2026-12-11`.
+- Pod script options: `PHASES`, `CLIENT_ARGS`, `MAX_MODEL_LEN` and `GW_POLICIES`; the launcher
+  passes extra settings with `--env KEY=VALUE`.
+
 ## [0.1.0a1] - 2026-12-11
 
 First public alpha.

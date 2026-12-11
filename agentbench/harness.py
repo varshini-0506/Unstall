@@ -28,6 +28,8 @@ def _fn(task) -> str:
 
 def run_tests(task, code: str, which: str) -> tuple[int, int, list[str]]:
     """Returns (passed, failed, failure lines)."""
+    if hasattr(task, "run_tests"):          # task types with their own runner (LiveCodeBench)
+        return task.run_tests(code, which)
     cases = task.cases(which)
     if not code.strip():
         return 0, len(cases), ["ERROR: no ```python code block found in the reply"]

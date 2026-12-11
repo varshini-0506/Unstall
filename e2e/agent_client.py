@@ -86,7 +86,8 @@ async def run_session(cli: httpx.AsyncClient, a, task, seed: int, arm: str) -> d
     headers = {"x-unstall-session": sid}
     if arm not in ("direct", "learn"):
         headers["x-unstall-policy"] = arm
-    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task_message(task)}]
+    msgs = [{"role": "system", "content": getattr(task, "system", "") or SYSTEM},
+            {"role": "user", "content": task_message(task)}]
     tot = {"prompt_tokens": 0, "cached_tokens": 0, "completion_tokens": 0, "latency_s": 0.0}
     turns, vis, hid, actions, err = 0, False, False, [], ""
     policy = None
@@ -143,7 +144,7 @@ async def run_session(cli: httpx.AsyncClient, a, task, seed: int, arm: str) -> d
                 gw_row = rr.json()
         except httpx.HTTPError:
             pass
-    return {"task": task.name, "bench": a.bench, "api": a.api, "seed": seed, "arm": arm, "policy": policy or ("direct" if arm == "direct" else "none"),
+    return {"task": task.name, "category": getattr(task, "category", ""), "bench": a.bench, "api": a.api, "seed": seed, "arm": arm, "policy": policy or ("direct" if arm == "direct" else "none"),
             "turns": turns, "visible_pass": vis, "hidden_pass": bool(vis and hid), "error": err,
             "actions": actions, **tot, "latency_s": round(tot["latency_s"], 3),
             "gw_outcome": gw_row.get("outcome"), "gw_cost": gw_row.get("cost"), "gw_forked_at": gw_row.get("forked_at"),
@@ -154,6 +155,11 @@ def load_tasks(a):
     if a.bench == "toy":
         from agentbench.tasks import TASKS
         return TASKS[: a.limit] if a.limit else TASKS
+    if a.bench == "lcb":
+        from agentbench.lcb_tasks import load as load_lcb
+        return load_lcb(files=tuple(a.lcb_files.split(",")), since=a.lcb_since,
+                        difficulties=tuple(a.lcb_difficulties.split(",")), limit=a.limit,
+                        path=a.lcb_path or None)
     from agentbench.evalplus_tasks import load
     return load(a.bench, plus_cap=a.plus_cap, limit=a.limit)
 
@@ -166,8 +172,11 @@ async def main_async(a):
         for line in open(a.out, encoding="utf-8"):
             r = json.loads(line)
             done.add((r["task"], r["seed"], r["arm"]))
-    jobs = [(t, s, arm) for s in range(a.seeds) for t in tasks for arm in arms if (t.name, s, arm) not in done]
-    random.Random(0).shuffle(jobs)          # arms interleaved: same load conditions for every arm
+    jobs = []
+    for s in range(a.seeds):                # seed by seed: a deadline never leaves two half-run seeds
+        js = [(t, s, arm) for t in tasks for arm in arms if (t.name, s, arm) not in done]
+        random.Random(s).shuffle(js)        # arms interleaved: same load conditions for every arm
+        jobs += js
     print(f"{len(tasks)} tasks, arms {arms}, {len(jobs)} sessions to run, concurrency {a.concurrency}", flush=True)
     sem = asyncio.Semaphore(a.concurrency)
     lock = asyncio.Lock()
@@ -200,7 +209,11 @@ def main():
     ap.add_argument("--api", default="chat", choices=["chat", "messages", "responses"])
     ap.add_argument("--engine", default="http://127.0.0.1:8000")
     ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-7B-Instruct")
-    ap.add_argument("--bench", default="humanevalplus", choices=["toy", "humanevalplus", "mbppplus"])
+    ap.add_argument("--bench", default="humanevalplus", choices=["toy", "humanevalplus", "mbppplus", "lcb"])
+    ap.add_argument("--lcb-files", default="test6.jsonl", help="LiveCodeBench release files, comma-separated")
+    ap.add_argument("--lcb-since", default="2025-01-01", help="only problems released on or after this date")
+    ap.add_argument("--lcb-difficulties", default="easy,medium")
+    ap.add_argument("--lcb-path", default="", help="local copy of one release file (skips the download)")
     ap.add_argument("--arms", default="direct,keep,drop,digest,restart,restart@4,learn")
     ap.add_argument("--seeds", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)

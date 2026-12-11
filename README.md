@@ -24,28 +24,47 @@ conversations (Laban et al., *LLMs Get Lost in Multi-Turn Conversation*, ICLR 20
 
 ## Results
 
-One run on a RunPod RTX PRO 4000 (Blackwell, 24 GB): vLLM 0.35.0 serving
-Qwen2.5-Coder-7B-Instruct, with 24 concurrent coding agents on EvalPlus HumanEval+ (162 tasks) and
-MBPP+ (374 tasks), and up to 6 turns per task. Each policy ran on every task. Success is judged on
-hidden tests the agent never sees.
+All runs use vLLM 0.35.0 serving Qwen2.5-Coder-7B-Instruct on one RunPod RTX PRO 4000 (Blackwell,
+24 GB), with concurrent coding agents that write code, see test failures and retry. Success is
+judged on hidden tests the agent never sees. Every policy ran on every task.
+
+### Harder problems: LiveCodeBench
+
+95 problems released January–April 2025, after the model's release, with up to 10 turns per task
+and 2 seeds. Agents got stuck in about 63% of sessions.
+
+| Policy | Success | vs baseline (95% CI) | Cost per success vs baseline |
+|---|---|---|---|
+| baseline (keep) | 37.9% | | |
+| **restart** | **48.4%** | **+10.5 pts** [+5.8, +15.8] | **−41.9%** [−50.8, −32.4] |
+| learned (default) | 43.7% | **+5.8 pts** [+2.1, +10.0] | **−36.8%** [−46.1, −26.3] |
+| restart@4 | 40.5% | +2.6 pts [−1.1, +6.3] | **−63.5%** [−68.1, −58.4] |
+
+**A fresh context solved 28% more problems at 42% lower cost per solved problem.** On stuck
+sessions it recovered 3.6× as many agents as retrying in the same context (32 against 9 of 121).
+The gain held on both seeds, on easy and medium problems, and on both problem styles. The learner
+found restart on its own, picking it for 78 of 119 stuck sessions.
+[Full report](benchmarks/livecodebench-2026-12-11/REPORT.md).
+
+### Easier problems: HumanEval+ and MBPP+
+
+162 and 374 tasks, up to 6 turns, 1 seed. Most tasks pass on the first try, so only 8–14% of
+sessions got stuck, and the gains are smaller.
 
 | Benchmark | Policy | Success | vs baseline (95% CI) | Cost per success vs baseline |
 |---|---|---|---|---|
 | HumanEval+ | baseline (keep) | 84.6% | | |
 | HumanEval+ | restart | 87.0% | **+2.5 pts** [+0.6, +4.9] | −6.3% (n.s.) |
-| HumanEval+ | learned (default) | 85.8% | +1.2 pts [0.0, +3.1] | **−8.1%** [−14.4, −1.4] |
 | MBPP+ | baseline (keep) | 75.9% | | |
 | MBPP+ | restart | 79.1% | **+3.2 pts** [+1.1, +5.6] | **−14.8%** [−21.6, −8.0] |
-| MBPP+ | restart@4 | 79.4% | **+3.5 pts** [+1.3, +5.6] | **−23.8%** [−29.1, −18.1] |
 | MBPP+ | learned (default) | 78.6% | **+2.7 pts** [+0.8, +4.6] | **−16.1%** [−22.7, −9.8] |
 
-On stuck agents (2+ failed checks in a row), a fresh-context restart rescued **34%** of them,
-against **12%** for retrying in the same context. The run had 4,768 sessions and 0 gateway
-errors; the prefix cache still hit 84% of the time with restarts on.
+That run also checked the Anthropic Messages and OpenAI Responses APIs, two replicas sharing Redis,
+and the prefix cache (84% hit rate with restarts on), with 0 gateway errors in 4,768 sessions.
+[Full report](benchmarks/runpod-2026-12-11/REPORT.md).
 
-Caveats: this is one seed and one 7B model, on short tasks where only 8–14% of sessions ever got
-stuck. Long-horizon agents (SWE-bench style) are not tested yet. The full report, per-session
-data and learner states are in [benchmarks/runpod-2026-12-11](benchmarks/runpod-2026-12-11/REPORT.md).
+**Caveats:** one 7B model, and coding contest problems rather than repository-scale work.
+Other models and SWE-bench-style agents are not tested yet.
 
 ## Quickstart
 
