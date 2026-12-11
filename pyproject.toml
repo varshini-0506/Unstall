@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unstall"
+version = "0.1.0a1"
+description = "Success-aware serving gateway for LLM agents: rescues stuck agents and cuts GPU cost per finished task."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "The Unstall Authors" }]
+keywords = ["llm", "agents", "inference", "vllm", "sglang", "gateway", "prefix-cache", "serving"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Internet :: Proxy Servers",
+]
+dependencies = ["httpx>=0.27", "starlette>=0.37", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+gateway = ["uvicorn[standard]>=0.30"]
+redis = ["redis>=5"]
+tokenizer = ["transformers>=4.45"]
+kv = ["torch>=2.3", "transformers>=4.45"]
+dev = ["pytest>=8", "redis>=5"]
+
+[project.scripts]
+unstall = "unstall.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/varshini-0506/Unstall"
+Issues = "https://github.com/varshini-0506/Unstall/issues"
+
+[tool.setuptools.packages.find]
+include = ["unstall*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

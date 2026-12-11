@@ -1,0 +1,35 @@
+# unstall configuration. Every key can also be set as an environment variable UNSTALL_<KEY>
+# (lists comma-separated), which overrides this file.
+
+[unstall]
+upstream_url = "http://127.0.0.1:8000"     # the engine, without /v1
+upstream_api_key = ""                      # if the engine needs one
+host = "0.0.0.0"
+port = 9000
+api_keys = []                              # gateway keys clients must send as Bearer; empty = no auth
+
+mode = "shadow"                            # off | shadow | enforce  (start in shadow)
+policies = ["keep", "drop", "digest", "restart", "restart@4"]
+holdout_policy = "keep"
+holdout_share = 0.1                        # share of stuck sessions that always get the baseline
+fork_after_failures = 2                    # consecutive failed checks before a policy kicks in
+restart_every_failures = 1
+restart_temperature = 1.0
+restart_note = "auto"                      # auto | always | never
+merge_consecutive_user = false
+
+segment_by = "model"                       # model | model+tools | header | none
+session_header = "x-unstall-session"
+allow_force_policy = false                 # true only for A/B evaluation
+trust_client_outcome = true
+
+min_label_confidence = 0.6
+cost_metric = "tokens"                     # tokens | latency
+w_prefill = 1.0
+w_cached = 0.1
+w_decode = 8.0
+
+session_idle_s = 900
+store_path = "/data/unstall.db"
+log_requests = false
+log_level = "INFO"

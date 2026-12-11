@@ -1,0 +1,201 @@
+{
+ "arms": {
+  "keep": {
+   "sessions": 162,
+   "success": 0.8457,
+   "visible_success": 0.9383,
+   "errors": 0,
+   "mean_turns": 1.4,
+   "cost_per_success": 1778,
+   "latency_per_success_s": 5.19,
+   "prompt_tokens": 169893,
+   "cache_hit_rate": 0.8679,
+   "completion_tokens": 25805,
+   "label_agreement": 1.0
+  },
+  "restart": {
+   "sessions": 162,
+   "success": 0.8704,
+   "visible_success": 0.963,
+   "errors": 0,
+   "mean_turns": 1.33,
+   "cost_per_success": 1666,
+   "latency_per_success_s": 4.91,
+   "prompt_tokens": 136869,
+   "cache_hit_rate": 0.8403,
+   "completion_tokens": 25192,
+   "label_agreement": 1.0
+  },
+  "drop": {
+   "sessions": 162,
+   "success": 0.858,
+   "visible_success": 0.9568,
+   "errors": 0,
+   "mean_turns": 1.41,
+   "cost_per_success": 1822,
+   "latency_per_success_s": 5.32,
+   "prompt_tokens": 150721,
+   "cache_hit_rate": 0.8442,
+   "completion_tokens": 27137,
+   "label_agreement": 1.0
+  },
+  "restart@4": {
+   "sessions": 162,
+   "success": 0.8642,
+   "visible_success": 0.9568,
+   "errors": 0,
+   "mean_turns": 1.29,
+   "cost_per_success": 1576,
+   "latency_per_success_s": 4.6,
+   "prompt_tokens": 132209,
+   "cache_hit_rate": 0.8515,
+   "completion_tokens": 23715,
+   "label_agreement": 1.0
+  },
+  "digest": {
+   "sessions": 162,
+   "success": 0.858,
+   "visible_success": 0.9568,
+   "errors": 0,
+   "mean_turns": 1.37,
+   "cost_per_success": 1849,
+   "latency_per_success_s": 5.13,
+   "prompt_tokens": 153823,
+   "cache_hit_rate": 0.7568,
+   "completion_tokens": 25996,
+   "label_agreement": 1.0
+  },
+  "learn": {
+   "sessions": 162,
+   "success": 0.858,
+   "visible_success": 0.9506,
+   "errors": 0,
+   "mean_turns": 1.32,
+   "cost_per_success": 1634,
+   "latency_per_success_s": 4.76,
+   "prompt_tokens": 138482,
+   "cache_hit_rate": 0.8425,
+   "completion_tokens": 24206,
+   "label_agreement": 1.0
+  },
+  "stop": {
+   "sessions": 162,
+   "success": 0.8395,
+   "visible_success": 0.9259,
+   "errors": 0,
+   "mean_turns": 1.28,
+   "cost_per_success": 1577,
+   "latency_per_success_s": 4.56,
+   "prompt_tokens": 134831,
+   "cache_hit_rate": 0.8501,
+   "completion_tokens": 22857,
+   "label_agreement": 1.0
+  },
+  "direct": {
+   "sessions": 162,
+   "success": 0.8395,
+   "visible_success": 0.9136,
+   "errors": 0,
+   "mean_turns": 1.49,
+   "cost_per_success": 2193,
+   "latency_per_success_s": 6.56,
+   "prompt_tokens": 197596,
+   "cache_hit_rate": 0.8722,
+   "completion_tokens": 31977,
+   "label_agreement": null
+  }
+ },
+ "vs_keep": {
+  "restart": {
+   "pairs": 162,
+   "success_delta": 0.0247,
+   "success_delta_ci95": [
+    0.0062,
+    0.0494
+   ],
+   "cost_per_success_change": -0.0632,
+   "cost_per_success_change_ci95": [
+    -0.1557,
+    0.0319
+   ]
+  },
+  "drop": {
+   "pairs": 162,
+   "success_delta": 0.0123,
+   "success_delta_ci95": [
+    -0.0123,
+    0.037
+   ],
+   "cost_per_success_change": 0.0248,
+   "cost_per_success_change_ci95": [
+    -0.0809,
+    0.1563
+   ]
+  },
+  "restart@4": {
+   "pairs": 162,
+   "success_delta": 0.0185,
+   "success_delta_ci95": [
+    0.0,
+    0.0432
+   ],
+   "cost_per_success_change": -0.1139,
+   "cost_per_success_change_ci95": [
+    -0.1828,
+    -0.0394
+   ]
+  },
+  "digest": {
+   "pairs": 162,
+   "success_delta": 0.0123,
+   "success_delta_ci95": [
+    0.0,
+    0.0309
+   ],
+   "cost_per_success_change": 0.0398,
+   "cost_per_success_change_ci95": [
+    -0.0458,
+    0.1323
+   ]
+  },
+  "learn": {
+   "pairs": 162,
+   "success_delta": 0.0123,
+   "success_delta_ci95": [
+    0.0,
+    0.0309
+   ],
+   "cost_per_success_change": -0.0811,
+   "cost_per_success_change_ci95": [
+    -0.1436,
+    -0.0142
+   ]
+  },
+  "stop": {
+   "pairs": 162,
+   "success_delta": -0.0062,
+   "success_delta_ci95": [
+    -0.0185,
+    0.0
+   ],
+   "cost_per_success_change": -0.113,
+   "cost_per_success_change_ci95": [
+    -0.185,
+    -0.0299
+   ]
+  },
+  "direct": {
+   "pairs": 162,
+   "success_delta": -0.0062,
+   "success_delta_ci95": [
+    -0.0185,
+    0.0
+   ],
+   "cost_per_success_change": 0.2334,
+   "cost_per_success_change_ci95": [
+    0.0159,
+    0.4833
+   ]
+  }
+ }
+}

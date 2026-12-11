@@ -1,0 +1,9 @@
+{
+ "pod": "1953uj73avmfpl",
+ "gpu_cost_per_hr": 0.57,
+ "minutes": 27.5,
+ "outcome": "done",
+ "est_usd": 0.26,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "benches": "humanevalplus mbppplus"
+}

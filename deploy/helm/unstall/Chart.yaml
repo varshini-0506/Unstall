@@ -1,0 +1,6 @@
+apiVersion: v2
+name: unstall
+description: Success-aware gateway in front of a self-hosted LLM engine (vLLM, SGLang, ...)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

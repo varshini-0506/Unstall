@@ -1,0 +1,1 @@
+Prometheus: scrape http://<release>:9000/metrics (add a ServiceMonitor if you run the Prometheus Operator).

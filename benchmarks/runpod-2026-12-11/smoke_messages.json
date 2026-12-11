@@ -1,0 +1,1 @@
+{"id":"chatcmpl-82e2101bcd799db6","type":"message","role":"assistant","content":[{"type":"text","text":"OK"}],"model":"Qwen/Qwen2.5-Coder-7B-Instruct","stop_reason":"end_turn","usage":{"input_tokens":31,"output_tokens":2,"cache_creation_input_tokens":0,"cache_read_input_tokens":0}}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Local experiment output (published results live in benchmarks/)
+results/
+
+# Secrets and local config
+.env
+*.key
+.runpod/
+unstall.toml
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

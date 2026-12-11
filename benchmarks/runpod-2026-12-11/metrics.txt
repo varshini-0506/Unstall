@@ -1,0 +1,203 @@
+# HELP agentgate_cached_prompt_tokens_total prompt tokens served from the engine's prefix cache
+# TYPE agentgate_cached_prompt_tokens_total counter
+agentgate_cached_prompt_tokens_total{policy="digest"} 52288.0
+agentgate_cached_prompt_tokens_total{policy="drop"} 86784.0
+agentgate_cached_prompt_tokens_total{policy="keep"} 246336.0
+agentgate_cached_prompt_tokens_total{policy="none"} 1967296.0
+agentgate_cached_prompt_tokens_total{policy="restart"} 73664.0
+agentgate_cached_prompt_tokens_total{policy="restart@4"} 46784.0
+agentgate_cached_prompt_tokens_total{policy="stop"} 44480.0
+# HELP agentgate_completion_tokens_total completion tokens
+# TYPE agentgate_completion_tokens_total counter
+agentgate_completion_tokens_total{policy="digest"} 18932.0
+agentgate_completion_tokens_total{policy="drop"} 19099.0
+agentgate_completion_tokens_total{policy="keep"} 24393.0
+agentgate_completion_tokens_total{policy="none"} 410080.0
+agentgate_completion_tokens_total{policy="restart"} 26566.0
+agentgate_completion_tokens_total{policy="restart@4"} 15393.0
+agentgate_completion_tokens_total{policy="stop"} 6475.0
+# HELP agentgate_decisions_total requests by policy and action
+# TYPE agentgate_decisions_total counter
+agentgate_decisions_total{action="forward",format="anthropic",policy="keep"} 11.0
+agentgate_decisions_total{action="forward",format="anthropic",policy="none"} 243.0
+agentgate_decisions_total{action="forward",format="anthropic",policy="restart"} 12.0
+agentgate_decisions_total{action="forward",format="anthropic",policy="stop"} 4.0
+agentgate_decisions_total{action="forward",format="chat",policy="digest"} 233.0
+agentgate_decisions_total{action="forward",format="chat",policy="drop"} 257.0
+agentgate_decisions_total{action="forward",format="chat",policy="keep"} 263.0
+agentgate_decisions_total{action="forward",format="chat",policy="none"} 7655.0
+agentgate_decisions_total{action="forward",format="chat",policy="restart"} 278.0
+agentgate_decisions_total{action="forward",format="chat",policy="restart@4"} 195.0
+agentgate_decisions_total{action="forward",format="chat",policy="stop"} 71.0
+agentgate_decisions_total{action="forward",format="responses",policy="keep"} 8.0
+agentgate_decisions_total{action="forward",format="responses",policy="none"} 245.0
+agentgate_decisions_total{action="forward",format="responses",policy="restart"} 15.0
+agentgate_decisions_total{action="forward",format="responses",policy="stop"} 3.0
+agentgate_decisions_total{action="stop",format="anthropic",policy="stop"} 2.0
+agentgate_decisions_total{action="stop",format="chat",policy="restart@4"} 53.0
+agentgate_decisions_total{action="stop",format="chat",policy="stop"} 57.0
+agentgate_decisions_total{action="stop",format="responses",policy="stop"} 3.0
+# HELP agentgate_prompt_tokens_removed_total prompt tokens removed by policies
+# TYPE agentgate_prompt_tokens_removed_total counter
+agentgate_prompt_tokens_removed_total{policy="digest"} 40801.0
+agentgate_prompt_tokens_removed_total{policy="drop"} 79801.0
+agentgate_prompt_tokens_removed_total{policy="restart"} 141759.0
+agentgate_prompt_tokens_removed_total{policy="restart@4"} 86197.0
+# HELP agentgate_prompt_tokens_total prompt tokens reported by the engine
+# TYPE agentgate_prompt_tokens_total counter
+agentgate_prompt_tokens_total{policy="digest"} 149885.0
+agentgate_prompt_tokens_total{policy="drop"} 119078.0
+agentgate_prompt_tokens_total{policy="keep"} 283319.0
+agentgate_prompt_tokens_total{policy="none"} 2518677.0
+agentgate_prompt_tokens_total{policy="restart"} 83683.0
+agentgate_prompt_tokens_total{policy="restart@4"} 53289.0
+agentgate_prompt_tokens_total{policy="stop"} 54807.0
+# HELP agentgate_requests_total model requests
+# TYPE agentgate_requests_total counter
+agentgate_requests_total{format="anthropic",policy="keep",status="200"} 11.0
+agentgate_requests_total{format="anthropic",policy="none",status="200"} 243.0
+agentgate_requests_total{format="anthropic",policy="restart",status="200"} 12.0
+agentgate_requests_total{format="anthropic",policy="stop",status="200"} 6.0
+agentgate_requests_total{format="chat",policy="digest",status="200"} 233.0
+agentgate_requests_total{format="chat",policy="drop",status="200"} 257.0
+agentgate_requests_total{format="chat",policy="keep",status="200"} 263.0
+agentgate_requests_total{format="chat",policy="none",status="200"} 7655.0
+agentgate_requests_total{format="chat",policy="restart",status="200"} 278.0
+agentgate_requests_total{format="chat",policy="restart@4",status="200"} 248.0
+agentgate_requests_total{format="chat",policy="stop",status="200"} 128.0
+agentgate_requests_total{format="responses",policy="keep",status="200"} 8.0
+agentgate_requests_total{format="responses",policy="none",status="200"} 245.0
+agentgate_requests_total{format="responses",policy="restart",status="200"} 15.0
+agentgate_requests_total{format="responses",policy="stop",status="200"} 6.0
+# HELP agentgate_restarts_total fresh-context restarts
+# TYPE agentgate_restarts_total counter
+agentgate_restarts_total{policy="restart"} 255.0
+agentgate_restarts_total{policy="restart@4"} 155.0
+# HELP agentgate_sessions_closed_total closed sessions by policy and outcome
+# TYPE agentgate_sessions_closed_total counter
+agentgate_sessions_closed_total{outcome="failure",policy="digest",source="explicit"} 45.0
+agentgate_sessions_closed_total{outcome="failure",policy="drop",source="explicit"} 43.0
+agentgate_sessions_closed_total{outcome="failure",policy="keep",source="explicit"} 59.0
+agentgate_sessions_closed_total{outcome="failure",policy="restart",source="explicit"} 44.0
+agentgate_sessions_closed_total{outcome="failure",policy="restart@4",source="explicit"} 53.0
+agentgate_sessions_closed_total{outcome="failure",policy="stop",source="explicit"} 62.0
+agentgate_sessions_closed_total{outcome="success",policy="digest",source="explicit"} 19.0
+agentgate_sessions_closed_total{outcome="success",policy="drop",source="explicit"} 33.0
+agentgate_sessions_closed_total{outcome="success",policy="keep",source="explicit"} 18.0
+agentgate_sessions_closed_total{outcome="success",policy="none",source="explicit"} 3518.0
+agentgate_sessions_closed_total{outcome="success",policy="restart",source="explicit"} 50.0
+agentgate_sessions_closed_total{outcome="success",policy="restart@4",source="explicit"} 40.0
+agentgate_sessions_closed_total{outcome="success",policy="stop",source="explicit"} 8.0
+# HELP agentgate_sessions_started_total sessions seen
+# TYPE agentgate_sessions_started_total counter
+agentgate_sessions_started_total 3993.0
+# HELP agentgate_active_sessions sessions held
+# TYPE agentgate_active_sessions gauge
+agentgate_active_sessions 1
+# HELP agentgate_upstream_latency_seconds engine latency per request
+# TYPE agentgate_upstream_latency_seconds histogram
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="digest"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="digest"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="digest"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="digest"} 0
+agentgate_upstream_latency_seconds_bucket{le="1",policy="digest"} 40
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="digest"} 136
+agentgate_upstream_latency_seconds_bucket{le="5",policy="digest"} 207
+agentgate_upstream_latency_seconds_bucket{le="10",policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="30",policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="60",policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="120",policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="300",policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="digest"} 233
+agentgate_upstream_latency_seconds_sum{policy="digest"} 587.705366387032
+agentgate_upstream_latency_seconds_count{policy="digest"} 233
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="drop"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="drop"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="drop"} 1
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="drop"} 8
+agentgate_upstream_latency_seconds_bucket{le="1",policy="drop"} 48
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="drop"} 174
+agentgate_upstream_latency_seconds_bucket{le="5",policy="drop"} 247
+agentgate_upstream_latency_seconds_bucket{le="10",policy="drop"} 256
+agentgate_upstream_latency_seconds_bucket{le="30",policy="drop"} 257
+agentgate_upstream_latency_seconds_bucket{le="60",policy="drop"} 257
+agentgate_upstream_latency_seconds_bucket{le="120",policy="drop"} 257
+agentgate_upstream_latency_seconds_bucket{le="300",policy="drop"} 257
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="drop"} 257
+agentgate_upstream_latency_seconds_sum{policy="drop"} 577.9481802320806
+agentgate_upstream_latency_seconds_count{policy="drop"} 257
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="keep"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="keep"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="keep"} 1
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="keep"} 6
+agentgate_upstream_latency_seconds_bucket{le="1",policy="keep"} 54
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="keep"} 169
+agentgate_upstream_latency_seconds_bucket{le="5",policy="keep"} 245
+agentgate_upstream_latency_seconds_bucket{le="10",policy="keep"} 280
+agentgate_upstream_latency_seconds_bucket{le="30",policy="keep"} 282
+agentgate_upstream_latency_seconds_bucket{le="60",policy="keep"} 282
+agentgate_upstream_latency_seconds_bucket{le="120",policy="keep"} 282
+agentgate_upstream_latency_seconds_bucket{le="300",policy="keep"} 282
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="keep"} 282
+agentgate_upstream_latency_seconds_sum{policy="keep"} 732.6548243541911
+agentgate_upstream_latency_seconds_count{policy="keep"} 282
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="none"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="none"} 2
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="none"} 132
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="none"} 1249
+agentgate_upstream_latency_seconds_bucket{le="1",policy="none"} 4305
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="none"} 6717
+agentgate_upstream_latency_seconds_bucket{le="5",policy="none"} 7731
+agentgate_upstream_latency_seconds_bucket{le="10",policy="none"} 8100
+agentgate_upstream_latency_seconds_bucket{le="30",policy="none"} 8143
+agentgate_upstream_latency_seconds_bucket{le="60",policy="none"} 8143
+agentgate_upstream_latency_seconds_bucket{le="120",policy="none"} 8143
+agentgate_upstream_latency_seconds_bucket{le="300",policy="none"} 8143
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="none"} 8143
+agentgate_upstream_latency_seconds_sum{policy="none"} 12640.709229520056
+agentgate_upstream_latency_seconds_count{policy="none"} 8143
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="restart"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="restart"} 0
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="restart"} 2
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="restart"} 24
+agentgate_upstream_latency_seconds_bucket{le="1",policy="restart"} 65
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="restart"} 181
+agentgate_upstream_latency_seconds_bucket{le="5",policy="restart"} 268
+agentgate_upstream_latency_seconds_bucket{le="10",policy="restart"} 301
+agentgate_upstream_latency_seconds_bucket{le="30",policy="restart"} 305
+agentgate_upstream_latency_seconds_bucket{le="60",policy="restart"} 305
+agentgate_upstream_latency_seconds_bucket{le="120",policy="restart"} 305
+agentgate_upstream_latency_seconds_bucket{le="300",policy="restart"} 305
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="restart"} 305
+agentgate_upstream_latency_seconds_sum{policy="restart"} 787.7543281938415
+agentgate_upstream_latency_seconds_count{policy="restart"} 305
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="restart@4"} 53
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="restart@4"} 53
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="restart@4"} 53
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="restart@4"} 71
+agentgate_upstream_latency_seconds_bucket{le="1",policy="restart@4"} 105
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="restart@4"} 178
+agentgate_upstream_latency_seconds_bucket{le="5",policy="restart@4"} 228
+agentgate_upstream_latency_seconds_bucket{le="10",policy="restart@4"} 244
+agentgate_upstream_latency_seconds_bucket{le="30",policy="restart@4"} 248
+agentgate_upstream_latency_seconds_bucket{le="60",policy="restart@4"} 248
+agentgate_upstream_latency_seconds_bucket{le="120",policy="restart@4"} 248
+agentgate_upstream_latency_seconds_bucket{le="300",policy="restart@4"} 248
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="restart@4"} 248
+agentgate_upstream_latency_seconds_sum{policy="restart@4"} 468.6987182459852
+agentgate_upstream_latency_seconds_count{policy="restart@4"} 248
+agentgate_upstream_latency_seconds_bucket{le="0.05",policy="stop"} 62
+agentgate_upstream_latency_seconds_bucket{le="0.1",policy="stop"} 62
+agentgate_upstream_latency_seconds_bucket{le="0.25",policy="stop"} 62
+agentgate_upstream_latency_seconds_bucket{le="0.5",policy="stop"} 66
+agentgate_upstream_latency_seconds_bucket{le="1",policy="stop"} 77
+agentgate_upstream_latency_seconds_bucket{le="2.5",policy="stop"} 113
+agentgate_upstream_latency_seconds_bucket{le="5",policy="stop"} 132
+agentgate_upstream_latency_seconds_bucket{le="10",policy="stop"} 140
+agentgate_upstream_latency_seconds_bucket{le="30",policy="stop"} 140
+agentgate_upstream_latency_seconds_bucket{le="60",policy="stop"} 140
+agentgate_upstream_latency_seconds_bucket{le="120",policy="stop"} 140
+agentgate_upstream_latency_seconds_bucket{le="300",policy="stop"} 140
+agentgate_upstream_latency_seconds_bucket{le="+Inf",policy="stop"} 140
+agentgate_upstream_latency_seconds_sum{policy="stop"} 193.12462355892058
+agentgate_upstream_latency_seconds_count{policy="stop"} 140

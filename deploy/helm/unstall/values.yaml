@@ -1,0 +1,26 @@
+image:
+  repository: unstall        # build with deploy/Dockerfile and push to your registry
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicas: 2                    # >1 needs redis (below) or session affinity
+upstreamUrl: http://vllm:8000  # the engine service
+mode: shadow                   # off | shadow | enforce
+policies: "keep,drop,digest,restart,restart@4"
+extraEnv: {}                   # any UNSTALL_* setting, e.g. UNSTALL_LOG_REQUESTS: "true"
+apiKeysSecret: ""              # name of a Secret with key `api_keys` (comma-separated); empty = no auth
+
+redis:
+  enabled: true                # shared sessions + learner across replicas
+  url: redis://unstall-redis:6379/0
+  deploy: true                 # deploy a single redis pod; set false to use your own
+
+persistence:                   # SQLite session / request log (per replica)
+  size: 5Gi
+  storageClass: ""
+
+service:
+  port: 9000
+resources:
+  requests: {cpu: 500m, memory: 512Mi}
+  limits: {memory: 2Gi}
