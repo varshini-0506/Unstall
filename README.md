@@ -60,7 +60,7 @@ vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --port 8000 \
 would do, but forwards every request unchanged:
 
 ```bash
-pip install "unstall[gateway] @ git+https://github.com/varshini-0506/Unstall"
+pip install "unstall[gateway]"
 unstall serve --upstream http://127.0.0.1:8000 --port 9000 --mode shadow
 ```
 
